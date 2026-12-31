@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarmizi & Amira | Wedding Invitation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF8F5',
+                        cream: '#F2ECE1',
+                        gold: '#C5A869',
+                        goldDark: '#A38748',
+                        sage: '#7A8B7A',
+                        sageLight: '#E8ECE8',
+                        ink: '#2C2A27',
+                        muted: '#6E6A63'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        arabic: ['"Amiri"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #E8E3DA;
+            color: #2C2A27;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .card-container {
+            max-width: 440px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background-color: #FAF8F5;
+            box-shadow: 0 20px 60px rgba(44, 42, 39, 0.14);
+            position: relative;
+        }
+        .castle-arch {
+            border-top-left-radius: 220px;
+            border-top-right-radius: 220px;
+            border: 1.5px solid #C5A869;
+        }
+        .castle-arch-inner {
+            border-top-left-radius: 210px;
+            border-top-right-radius: 210px;
+            border: 1px solid rgba(197, 168, 105, 0.45);
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 4s linear infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+        /* Hide scrollbar for clean mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold/30">
+
+    <!-- Audio Element -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="lagu-kahwin.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card-container relative overflow-hidden">
+
+        <!-- Top Floating Controls: Language Toggle (EN | BM) & Spinning CD Music Button -->
+        <div class="fixed top-4 left-1/2 -translate-x-1/2 w-full max-w-[440px] px-4 flex justify-between items-center z-50 pointer-events-none">
+            <!-- Language Toggle Pill (EN | BM) -->
+            <div class="pointer-events-auto inline-flex items-center bg-ink/90 backdrop-blur-md border border-gold/50 rounded-full p-1 shadow-lg">
+                <button id="btn-lang-en" onclick="setLanguage('en')" class="px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider transition-all duration-200 bg-gold text-ink">
+                    EN
+                </button>
+                <button id="btn-lang-ms" onclick="setLanguage('ms')" class="px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider transition-all duration-200 text-ivory/80 hover:text-gold">
+                    BM
+                </button>
+            </div>
+
+            <!-- Floating Music Button (Spinning CD Icon Only) -->
+            <button id="btn-music" onclick="toggleMusic()" aria-label="Toggle Music" class="pointer-events-auto w-10 h-10 rounded-full bg-ink/90 backdrop-blur-md border border-gold/60 text-gold flex items-center justify-center shadow-lg hover:scale-105 transition-transform">
+                <i id="music-icon" data-lucide="disc-3" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Cover / Splash Screen Overlay -->
+        <div id="cover-overlay" class="fixed inset-0 z-40 bg-ivory flex items-center justify-center transition-opacity duration-700">
+            <div class="w-full max-w-[440px] h-full bg-ivory relative flex flex-col items-center justify-center px-6 py-10 text-center">
+                <!-- Minimalist Castle Arch Frame -->
+                <div class="w-full max-w-[330px] aspect-[3/4.3] castle-arch p-2.5 flex flex-col items-center justify-center relative bg-white/60 shadow-inner">
+                    <div class="w-full h-full castle-arch-inner px-6 py-8 flex flex-col items-center justify-between">
+                        <!-- Minimalist Mosque Silhouette (Cover Screen) -->
+                        <svg class="w-24 h-16 text-gold/85 animate-float" viewBox="0 0 120 80" fill="currentColor" aria-hidden="true">
+                            <!-- Base platform -->
+                            <rect x="10" y="72" width="100" height="3" rx="1.5" />
+                            <!-- Left minaret -->
+                            <rect x="21" y="34" width="6" height="38" />
+                            <rect x="19.5" y="31" width="9" height="3" rx="1" />
+                            <path d="M21 31 C21 25, 24 21, 24 19 C24 21, 27 25, 27 31 Z" />
+                            <rect x="23.4" y="14" width="1.2" height="5.5" />
+                            <!-- Right minaret -->
+                            <rect x="93" y="34" width="6" height="38" />
+                            <rect x="91.5" y="31" width="9" height="3" rx="1" />
+                            <path d="M93 31 C93 25, 96 21, 96 19 C96 21, 99 25, 99 31 Z" />
+                            <rect x="95.4" y="14" width="1.2" height="5.5" />
+                            <!-- Side wings & small domes -->
+                            <rect x="29" y="48" width="13" height="24" />
+                            <path d="M30 48 C30 40, 41 40, 41 48 Z" />
+                            <rect x="78" y="48" width="13" height="24" />
+                            <path d="M79 48 C79 40, 90 40, 90 48 Z" />
+                            <!-- Central mosque body -->
+                            <rect x="42" y="40" width="36" height="32" />
+                            <!-- Grand central dome -->
+                            <path d="M40 40 C40 21, 60 15, 60 11 C60 15, 80 21, 80 40 Z" />
+                            <!-- Finial & crescent -->
+                            <rect x="59.3" y="6.5" width="1.4" height="5" />
+                            <path d="M61.8 3.2 A3.2 3.2 0 1 0 61.8 8.2 A2.4 2.4 0 1 1 61.8 3.2 Z" />
+                            <!-- Arched entrance cutout -->
+                            <path d="M51 72 V57 C51 49, 60 46, 60 46 C60 46, 69 49, 69 57 V72 Z" fill="#FFFFFF" fill-opacity="0.9" />
+                            <!-- Side arched window cutouts -->
+                            <path d="M33.5 64 V56 C33.5 53.5, 35.5 52, 35.5 52 C35.5 52, 37.5 53.5, 37.5 56 V64 Z" fill="#FFFFFF" fill-opacity="0.9" />
+                            <path d="M82.5 64 V56 C82.5 53.5, 84.5 52, 84.5 52 C84.5 52, 86.5 53.5, 86.5 56 V64 Z" fill="#FFFFFF" fill-opacity="0.9" />
+                        </svg>
+
+                        <div>
+                            <p data-i18n="cover_subtitle" class="text-[11px] uppercase tracking-[0.28em] text-muted mb-3">The Wedding Of</p>
+                            <!-- Accounting Firm Style Monogram Seal -->
+                            <div class="w-24 h-24 mx-auto rounded-full border-2 border-gold/80 p-1 mb-4 bg-white shadow-sm flex items-center justify-center">
+                                <div class="w-full h-full rounded-full border border-gold/40 bg-ivory/70 flex flex-col items-center justify-center relative">
+                                    <span class="text-[6px] uppercase tracking-[0.35em] text-goldDark/80 font-semibold mb-0.5">EST</span>
+                                    <div class="flex items-center justify-center leading-none px-1.5 border-t border-b border-gold/50 py-1">
+                                        <span class="font-serif text-[20px] font-bold tracking-tight text-ink">T</span>
+                                        <span class="font-serif italic text-[13px] text-goldDark mx-1">&amp;</span>
+                                        <span class="font-serif text-[20px] font-bold tracking-tight text-ink">A</span>
+                                    </div>
+                                    <span class="text-[6px] uppercase tracking-[0.3em] text-muted font-medium mt-0.5">2027</span>
+                                </div>
+                            </div>
+                            <h1 class="font-script text-4xl text-ink leading-tight">Tarmizi &amp; Amira</h1>
+                            <p data-i18n="cover_date" class="font-serif text-sm tracking-[0.2em] text-muted mt-3 uppercase">03 . 04 . 2027</p>
+                        </div>
+
+                        <div class="w-full">
+                            <button onclick="openInvitation()" class="w-full py-3.5 px-6 rounded-full bg-ink text-ivory border border-gold/50 text-xs uppercase tracking-[0.2em] font-medium hover:bg-goldDark hover:text-white transition-all shadow-md flex items-center justify-center gap-2">
+                                <i data-lucide="mail-open" class="w-4 h-4 text-gold"></i>
+                                <span data-i18n="btn_open">Open Invitation</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content -->
+        <main class="pb-28">
+
+            <!-- Hero Section -->
+            <section class="relative pt-24 pb-12 px-6 text-center bg-gradient-to-b from-cream/70 via-ivory to-ivory">
+                <div class="w-full castle-arch p-2 mx-auto max-w-[360px] bg-white/70 shadow-sm">
+                    <div class="castle-arch-inner px-5 py-10">
+                        <!-- Minimalist Mosque Silhouette -->
+                        <svg class="w-24 h-16 mx-auto text-gold/80 mb-3" viewBox="0 0 120 80" fill="currentColor" aria-hidden="true">
+                            <!-- Base platform -->
+                            <rect x="10" y="72" width="100" height="3" rx="1.5" />
+                            <!-- Left minaret -->
+                            <rect x="21" y="34" width="6" height="38" />
+                            <rect x="19.5" y="31" width="9" height="3" rx="1" />
+                            <path d="M21 31 C21 25, 24 21, 24 19 C24 21, 27 25, 27 31 Z" />
+                            <rect x="23.4" y="14" width="1.2" height="5.5" />
+                            <!-- Right minaret -->
+                            <rect x="93" y="34" width="6" height="38" />
+                            <rect x="91.5" y="31" width="9" height="3" rx="1" />
+                            <path d="M93 31 C93 25, 96 21, 96 19 C96 21, 99 25, 99 31 Z" />
+                            <rect x="95.4" y="14" width="1.2" height="5.5" />
+                            <!-- Side wings & small domes -->
+                            <rect x="29" y="48" width="13" height="24" />
+                            <path d="M30 48 C30 40, 41 40, 41 48 Z" />
+                            <rect x="78" y="48" width="13" height="24" />
+                            <path d="M79 48 C79 40, 90 40, 90 48 Z" />
+                            <!-- Central mosque body -->
+                            <rect x="42" y="40" width="36" height="32" />
+                            <!-- Grand central dome -->
+                            <path d="M40 40 C40 21, 60 15, 60 11 C60 15, 80 21, 80 40 Z" />
+                            <!-- Finial & crescent -->
+                            <rect x="59.3" y="6.5" width="1.4" height="5" />
+                            <path d="M61.8 3.2 A3.2 3.2 0 1 0 61.8 8.2 A2.4 2.4 0 1 1 61.8 3.2 Z" />
+                            <!-- Arched entrance cutout -->
+                            <path d="M51 72 V57 C51 49, 60 46, 60 46 C60 46, 69 49, 69 57 V72 Z" fill="#FAF8F5" />
+                            <!-- Side arched window cutouts -->
+                            <path d="M33.5 64 V56 C33.5 53.5, 35.5 52, 35.5 52 C35.5 52, 37.5 53.5, 37.5 56 V64 Z" fill="#FAF8F5" />
+                            <path d="M82.5 64 V56 C82.5 53.5, 84.5 52, 84.5 52 C84.5 52, 86.5 53.5, 86.5 56 V64 Z" fill="#FAF8F5" />
+                        </svg>
+
+                        <p data-i18n="hero_intro" class="text-[10px] uppercase tracking-[0.3em] text-sage font-semibold mb-2">Together With Their Families</p>
+                        <h2 class="font-script text-5xl text-ink mb-2">Tarmizi &amp; Amira</h2>
+                        <p class="font-serif text-sm tracking-[0.25em] text-goldDark uppercase mb-6">T &amp; A</p>
+
+                        <!-- Surah An-Naba' (78:8) -->
+                        <div class="border-t border-b border-gold/30 py-4 my-4">
+                            <p class="font-arabic text-xl text-ink mb-2" dir="rtl">وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
+                            <p data-i18n="surah_text" class="font-serif italic text-sm text-muted leading-relaxed">
+                                “And We created you in pairs.”
+                            </p>
+                            <p class="text-[10px] uppercase tracking-widest text-goldDark mt-1">Surah An-Naba' (78:8)</p>
+                        </div>
+
+                        <!-- Date & Time Pill -->
+                        <div class="inline-flex flex-col items-center mt-2">
+                            <p data-i18n="event_day" class="text-xs uppercase tracking-[0.22em] text-muted">Saturday</p>
+                            <p data-i18n="event_date" class="font-serif text-2xl font-semibold text-ink tracking-wide">3 April 2027</p>
+                            <p data-i18n="event_time" class="text-xs text-sage font-medium mt-1">6:00 PM - 10:30 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Countdown Timer -->
+            <section class="px-6 py-6">
+                <div class="bg-ink text-ivory rounded-3xl p-6 text-center shadow-md border border-gold/30">
+                    <p data-i18n="countdown_title" class="text-[11px] uppercase tracking-[0.25em] text-gold mb-4">Counting Down The Days</p>
+                    <div class="grid grid-cols-4 gap-2">
+                        <div class="bg-white/5 rounded-2xl py-3 border border-gold/20">
+                            <span id="cd-days" class="font-serif text-2xl font-semibold text-gold block">00</span>
+                            <span data-i18n="cd_days" class="text-[9px] uppercase tracking-widest text-ivory/70">Days</span>
+                        </div>
+                        <div class="bg-white/5 rounded-2xl py-3 border border-gold/20">
+                            <span id="cd-hours" class="font-serif text-2xl font-semibold text-gold block">00</span>
+                            <span data-i18n="cd_hours" class="text-[9px] uppercase tracking-widest text-ivory/70">Hours</span>
+                        </div>
+                        <div class="bg-white/5 rounded-2xl py-3 border border-gold/20">
+                            <span id="cd-minutes" class="font-serif text-2xl font-semibold text-gold block">00</span>
+                            <span data-i18n="cd_mins" class="text-[9px] uppercase tracking-widest text-ivory/70">Mins</span>
+                        </div>
+                        <div class="bg-white/5 rounded-2xl py-3 border border-gold/20">
+                            <span id="cd-seconds" class="font-serif text-2xl font-semibold text-gold block">00</span>
+                            <span data-i18n="cd_secs" class="text-[9px] uppercase tracking-widest text-ivory/70">Secs</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Families & Bride/Groom Section -->
+            <section class="px-6 py-8 text-center">
+                <div class="bg-white/80 rounded-3xl border border-gold/30 p-7 shadow-sm">
+                    <p class="font-arabic text-lg text-goldDark mb-3" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                    <p data-i18n="greeting_text" class="text-xs text-muted leading-relaxed mb-6">
+                        With grateful hearts and gratitude to Almighty God, we cordially invite you to celebrate the wedding reception of our beloved children:
+                    </p>
+
+                    <!-- Parents Block (No parent labels as requested) -->
+                    <div class="space-y-4 mb-6 pb-6 border-b border-gold/20">
+                        <div>
+                            <p class="font-serif text-lg font-semibold text-ink">Kamariah binti Mohd Salleh</p>
+                            <p class="text-xs text-goldDark my-0.5">&amp;</p>
+                            <p class="font-serif text-lg font-semibold text-ink">Luqman Hakim bin Ali Hamdan</p>
+                        </div>
+                        <div class="flex items-center justify-center gap-3 text-gold/60">
+                            <span class="h-px w-8 bg-gold/40"></span>
+                            <i data-lucide="heart" class="w-3 h-3 fill-gold/40"></i>
+                            <span class="h-px w-8 bg-gold/40"></span>
+                        </div>
+                        <div>
+                            <p class="font-serif text-lg font-semibold text-ink">Ir. Yang Sapuan bin Haji Hashim</p>
+                            <p class="text-xs text-goldDark my-0.5">&amp;</p>
+                            <p class="font-serif text-lg font-semibold text-ink">Rugaiyah binti Rahman</p>
+                        </div>
+                    </div>
+
+                    <!-- Bride & Groom Full Names -->
+                    <div class="space-y-3">
+                        <h3 class="font-serif text-2xl font-semibold text-ink">Ahmad Tarmizi bin Bacho</h3>
+                        <p class="font-script text-3xl text-gold">&amp;</p>
+                        <h3 class="font-serif text-2xl font-semibold text-ink">Fatin Amira bt Yang Sapuan</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Our Story Section -->
+            <section class="px-6 py-4">
+                <div class="bg-sageLight/60 rounded-3xl border border-sage/30 p-7 text-center">
+                    <i data-lucide="feather" class="w-5 h-5 text-sage mx-auto mb-2"></i>
+                    <h3 data-i18n="story_title" class="font-serif text-2xl font-semibold text-ink mb-3">Our Story</h3>
+                    <p data-i18n="story_p1" class="font-serif italic text-base text-ink/90 leading-relaxed mb-3">
+                        One from the Land Below the Wind, the other from the House of Sincerity. In every moment that unfolds within, two hearts meet their destiny.
+                    </p>
+                    <p data-i18n="story_p2" class="text-xs text-muted leading-relaxed">
+                        Roses are red, violets are blue — the further I go, the closer I am to you.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Event Details & Itinerary -->
+            <section class="px-6 py-6 space-y-5">
+                <!-- Details Card -->
+                <div class="bg-white/80 rounded-3xl border border-gold/30 p-6 shadow-sm">
+                    <h3 data-i18n="details_title" class="font-serif text-2xl font-semibold text-ink text-center mb-5">Event Details</h3>
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-full bg-cream flex items-center justify-center shrink-0 text-goldDark">
+                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p data-i18n="lbl_date" class="text-[10px] uppercase tracking-widest text-muted">Date</p>
+                                <p data-i18n="val_date" class="font-medium text-ink">Saturday, 3 April 2027</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-full bg-cream flex items-center justify-center shrink-0 text-goldDark">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p data-i18n="lbl_venue" class="text-[10px] uppercase tracking-widest text-muted">Venue</p>
+                                <p data-i18n="val_venue" class="font-medium text-ink">Kingsman Hall, Kamalinda Events &amp; Weddings</p>
+                                <p data-i18n="val_address" class="text-xs text-muted mt-0.5 leading-relaxed">Jalan Kontraktor U1/14, Hicom-glenmarie Industrial Park, 40150 Shah Alam, Selangor</p>
+                                <div class="flex flex-wrap gap-2 mt-3">
+                                    <a href="https://www.google.com/maps/search/?api=1&query=Kingsman+Hall+Kamalinda+Events+Weddings+Shah+Alam" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink text-ivory text-[10px] uppercase tracking-wider hover:bg-goldDark transition-colors">
+                                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path fill="#4285F4" d="M12 2C8.13 2 5 5.13 5 9c0 1.74.5 3.37 1.41 4.84.95 1.54 2.2 2.86 3.16 4.4.47.75.81 1.45 1.17 2.26.26.55.47 1.5 1.26 1.5s1-.95 1.25-1.5c.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4C18.5 12.37 19 10.74 19 9c0-3.87-3.13-7-7-7z"/>
+                                            <path fill="#34A853" d="M12 12.5c-1.93 0-3.5-1.57-3.5-3.5 0-.77.25-1.48.67-2.06L6.41 13.84c.95 1.54 2.2 2.86 3.16 4.4.47.75.81 1.45 1.17 2.26.26.55.47 1.5 1.26 1.5s1-.95 1.25-1.5c.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4l-2.76-6.9c.42.58.67 1.29.67 2.06 0 1.93-1.57 3.5-3.5 3.5z"/>
+                                            <path fill="#FBBC05" d="M12 5.5c-1.93 0-3.5 1.57-3.5 3.5 0 .77.25 1.48.67 2.06l2.83-5.56z"/>
+                                            <path fill="#EA4335" d="M12 2C9.5 2 7.3 3.31 6.06 5.28l3.11 1.66C9.79 6.07 10.83 5.5 12 5.5c1.17 0 2.21.57 2.83 1.44l3.11-1.66C16.7 3.31 14.5 2 12 2z"/>
+                                            <circle fill="#FFFFFF" cx="12" cy="9" r="2.2"/>
+                                        </svg>
+                                        <span>Google Maps</span>
+                                    </a>
+                                    <a href="https://waze.com/ul?q=Kingsman+Hall+Kamalinda+Events+Weddings+Shah+Alam&navigate=yes" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream text-ink border border-gold/40 text-[10px] uppercase tracking-wider hover:bg-gold/20 transition-colors">
+                                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path fill="#33CCFF" stroke="#1F2937" stroke-width="1.4" stroke-linejoin="round" d="M12.5 3.5c-4.4 0-7.7 3.1-7.7 7.1 0 1.4.4 2.7 1.1 3.7L4.3 16c-.5.5-.2 1.4.6 1.4h1.9c.7 1.2 2 2 3.5 2s2.8-.8 3.5-2h1.2c.7 1.2 2 2 3.5 2 2.2 0 3.9-1.8 3.9-4 0-2.1-1.4-3.7-3.3-3.9-.6-4.5-4.3-8-8.6-8Z"/>
+                                            <circle cx="9.8" cy="10.2" r="1.1" fill="#1F2937"/>
+                                            <circle cx="15.2" cy="10.2" r="1.1" fill="#1F2937"/>
+                                            <path d="M10.4 13.1c.6.8 1.5 1.1 2.4 1.1s1.8-.3 2.4-1.1" fill="none" stroke="#1F2937" stroke-width="1.2" stroke-linecap="round"/>
+                                            <circle cx="10.3" cy="17.8" r="1.4" fill="#1F2937"/>
+                                            <circle cx="18.2" cy="17.8" r="1.4" fill="#1F2937"/>
+                                        </svg>
+                                        <span>Waze</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-full bg-cream flex items-center justify-center shrink-0 text-goldDark">
+                                <i data-lucide="shirt" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p data-i18n="lbl_dress" class="text-[10px] uppercase tracking-widest text-muted">Dress Code</p>
+                                <p data-i18n="val_dress" class="font-medium text-ink">Suitable for a Wedding Reception</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Itinerary Card -->
+                <div class="bg-white/80 rounded-3xl border border-gold/30 p-6 shadow-sm">
+                    <h3 data-i18n="itinerary_title" class="font-serif text-2xl font-semibold text-ink text-center mb-5">Itinerary</h3>
+                    <div class="space-y-4 relative before:absolute before:left-[69px] before:top-2 before:bottom-2 before:w-px before:bg-gold/40">
+                        <div class="flex items-center gap-4 text-xs relative">
+                            <span data-i18n="it_t1" class="w-14 text-right font-semibold text-goldDark shrink-0">6:30 PM</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-gold shrink-0 z-10"></span>
+                            <span data-i18n="it_d1" class="text-ink">Arrival of Guests</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-xs relative">
+                            <span data-i18n="it_t2" class="w-14 text-right font-semibold text-goldDark shrink-0">8:00 PM</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-gold shrink-0 z-10"></span>
+                            <span data-i18n="it_d2" class="text-ink">Arrival of Bride &amp; Groom</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-xs relative">
+                            <span data-i18n="it_t3" class="w-14 text-right font-semibold text-goldDark shrink-0">8:30 PM</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-gold shrink-0 z-10"></span>
+                            <span data-i18n="it_d3" class="text-ink">Dinner &amp; Photography Session</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-xs relative">
+                            <span data-i18n="it_t4" class="w-14 text-right font-semibold text-goldDark shrink-0">11:00 PM</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-gold shrink-0 z-10"></span>
+                            <span data-i18n="it_d4" class="text-ink">End of Ceremony</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RSVP & Wishes Section -->
+            <section id="rsvp-section" class="px-6 py-6">
+                <div class="bg-white/90 rounded-3xl border border-gold/40 p-6 shadow-sm">
+                    <h3 data-i18n="rsvp_title" class="font-serif text-2xl font-semibold text-ink text-center mb-1">RSVP &amp; Wishes</h3>
+                    <p data-i18n="rsvp_sub" class="text-xs text-muted text-center mb-5">Kindly confirm your attendance &amp; leave a prayer for us.</p>
+
+                    <form id="rsvp-form" onsubmit="submitRSVP(event)" class="space-y-4">
+                        <div>
+                            <label data-i18n="lbl_name" class="block text-[10px] uppercase tracking-widest text-muted mb-1">Full Name</label>
+                            <input id="rsvp-name" type="text" required placeholder="e.g., Ahmad bin Ali" data-i18n-placeholder="ph_name" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-gold/30 text-sm focus:outline-none focus:border-gold">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label data-i18n="lbl_attend" class="block text-[10px] uppercase tracking-widest text-muted mb-1">Attendance</label>
+                                <select id="rsvp-attend" class="w-full px-3 py-2.5 rounded-xl bg-ivory border border-gold/30 text-sm focus:outline-none focus:border-gold">
+                                    <option value="attending" data-i18n="opt_yes">Attending</option>
+                                    <option value="not_attending" data-i18n="opt_no">Unable to Attend</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label data-i18n="lbl_guests" class="block text-[10px] uppercase tracking-widest text-muted mb-1">No. of Guests</label>
+                                <input id="rsvp-guests" type="number" min="1" max="10" value="1" class="w-full px-3 py-2.5 rounded-xl bg-ivory border border-gold/30 text-sm focus:outline-none focus:border-gold">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label data-i18n="lbl_wish" class="block text-[10px] uppercase tracking-widest text-muted mb-1">Wishes &amp; Prayers</label>
+                            <textarea id="rsvp-wish" rows="3" placeholder="Write your wishes here..." data-i18n-placeholder="ph_wish" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-gold/30 text-sm focus:outline-none focus:border-gold"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.2em] font-medium hover:bg-goldDark transition-colors shadow-md flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-3.5 h-3.5 text-gold"></i>
+                            <span data-i18n="btn_submit">Send RSVP</span>
+                        </button>
+                    </form>
+
+                    <!-- Guestbook Wishes List -->
+                    <div class="mt-6 pt-5 border-t border-gold/20">
+                        <p data-i18n="guestbook_title" class="text-[10px] uppercase tracking-[0.2em] text-goldDark font-semibold mb-3 text-center">Guestbook Wishes</p>
+                        <div id="guestbook-list" class="space-y-2.5 max-h-52 overflow-y-auto no-scrollbar pr-1"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="px-6 pt-6 pb-8 text-center">
+                <p class="font-script text-3xl text-goldDark mb-1">Tarmizi &amp; Amira</p>
+                <p class="text-[10px] uppercase tracking-[0.25em] text-muted">03 . 04 . 2027</p>
+            </footer>
+        </main>
+
+        <!-- Bottom Floating Action Bar -->
+        <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[92%] max-w-[400px] bg-ink/95 backdrop-blur-md border border-gold/40 rounded-full px-3 py-2.5 flex justify-around items-center shadow-2xl z-30">
+            <a href="#rsvp-section" class="flex flex-col items-center gap-0.5 text-ivory/80 hover:text-gold transition-colors">
+                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                <span class="text-[9px] uppercase tracking-wider">RSVP</span>
+            </a>
+            <button onclick="openModal('modal-calendar')" class="flex flex-col items-center gap-0.5 text-ivory/80 hover:text-gold transition-colors">
+                <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                <span data-i18n="nav_calendar" class="text-[9px] uppercase tracking-wider">Calendar</span>
+            </button>
+            <button onclick="openModal('modal-location')" class="flex flex-col items-center gap-0.5 text-ivory/80 hover:text-gold transition-colors">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                <span data-i18n="nav_location" class="text-[9px] uppercase tracking-wider">Location</span>
+            </button>
+            <button onclick="openModal('modal-gift')" class="flex flex-col items-center gap-0.5 text-ivory/80 hover:text-gold transition-colors">
+                <i data-lucide="gift" class="w-4 h-4"></i>
+                <span data-i18n="nav_gift" class="text-[9px] uppercase tracking-wider">Gift</span>
+            </button>
+            <button onclick="openModal('modal-contact')" class="flex flex-col items-center gap-0.5 text-ivory/80 hover:text-gold transition-colors">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+                <span data-i18n="nav_contact" class="text-[9px] uppercase tracking-wider">Contact</span>
+            </button>
+        </nav>
+
+        <!-- Modal: Location -->
+        <div id="modal-location" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-sm p-4">
+            <div class="bg-ivory w-full max-w-[360px] rounded-3xl border border-gold/40 p-6 text-center shadow-2xl">
+                <div class="w-11 h-11 rounded-full bg-cream border border-gold/40 text-goldDark flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <h4 data-i18n="loc_title" class="font-serif text-2xl font-semibold text-ink mb-1">Venue Location</h4>
+                <p class="text-xs font-semibold text-ink mt-2">Kingsman Hall, Kamalinda Events &amp; Weddings</p>
+                <p class="text-xs text-muted mt-1 mb-5 leading-relaxed">Jalan Kontraktor U1/14, Hicom-glenmarie Industrial Park, 40150 Shah Alam, Selangor</p>
+
+                <div class="space-y-2.5 mb-5">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Kingsman+Hall+Kamalinda+Events+Weddings+Shah+Alam" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-full bg-ink text-ivory border border-gold/40 text-xs font-medium tracking-wider hover:bg-goldDark transition-colors flex items-center justify-center gap-2 shadow-sm">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#4285F4" d="M12 2C8.13 2 5 5.13 5 9c0 1.74.5 3.37 1.41 4.84.95 1.54 2.2 2.86 3.16 4.4.47.75.81 1.45 1.17 2.26.26.55.47 1.5 1.26 1.5s1-.95 1.25-1.5c.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4C18.5 12.37 19 10.74 19 9c0-3.87-3.13-7-7-7z"/>
+                            <path fill="#34A853" d="M12 12.5c-1.93 0-3.5-1.57-3.5-3.5 0-.77.25-1.48.67-2.06L6.41 13.84c.95 1.54 2.2 2.86 3.16 4.4.47.75.81 1.45 1.17 2.26.26.55.47 1.5 1.26 1.5s1-.95 1.25-1.5c.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4l-2.76-6.9c.42.58.67 1.29.67 2.06 0 1.93-1.57 3.5-3.5 3.5z"/>
+                            <path fill="#FBBC05" d="M12 5.5c-1.93 0-3.5 1.57-3.5 3.5 0 .77.25 1.48.67 2.06l2.83-5.56z"/>
+                            <path fill="#EA4335" d="M12 2C9.5 2 7.3 3.31 6.06 5.28l3.11 1.66C9.79 6.07 10.83 5.5 12 5.5c1.17 0 2.21.57 2.83 1.44l3.11-1.66C16.7 3.31 14.5 2 12 2z"/>
+                            <circle fill="#FFFFFF" cx="12" cy="9" r="2.2"/>
+                        </svg>
+                        <span data-i18n="loc_google">Open in Google Maps</span>
+                    </a>
+                    <a href="https://waze.com/ul?q=Kingsman+Hall+Kamalinda+Events+Weddings+Shah+Alam&navigate=yes" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-full bg-white text-ink border border-gold/50 text-xs font-medium tracking-wider hover:bg-cream transition-colors flex items-center justify-center gap-2 shadow-sm">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#33CCFF" stroke="#1F2937" stroke-width="1.4" stroke-linejoin="round" d="M12.5 3.5c-4.4 0-7.7 3.1-7.7 7.1 0 1.4.4 2.7 1.1 3.7L4.3 16c-.5.5-.2 1.4.6 1.4h1.9c.7 1.2 2 2 3.5 2s2.8-.8 3.5-2h1.2c.7 1.2 2 2 3.5 2 2.2 0 3.9-1.8 3.9-4 0-2.1-1.4-3.7-3.3-3.9-.6-4.5-4.3-8-8.6-8Z"/>
+                            <circle cx="9.8" cy="10.2" r="1.1" fill="#1F2937"/>
+                            <circle cx="15.2" cy="10.2" r="1.1" fill="#1F2937"/>
+                            <path d="M10.4 13.1c.6.8 1.5 1.1 2.4 1.1s1.8-.3 2.4-1.1" fill="none" stroke="#1F2937" stroke-width="1.2" stroke-linecap="round"/>
+                            <circle cx="10.3" cy="17.8" r="1.4" fill="#1F2937"/>
+                            <circle cx="18.2" cy="17.8" r="1.4" fill="#1F2937"/>
+                        </svg>
+                        <span data-i18n="loc_waze">Open in Waze</span>
+                    </a>
+                </div>
+
+                <button onclick="closeModal('modal-location')" data-i18n="btn_close" class="w-full py-2.5 rounded-full bg-cream text-ink border border-gold/30 text-xs uppercase tracking-widest hover:bg-gold/20 transition-colors">Close</button>
+            </div>
+        </div>
+
+        <!-- Modal: Save to Calendar -->
+        <div id="modal-calendar" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-sm p-4">
+            <div class="bg-ivory w-full max-w-[360px] rounded-3xl border border-gold/40 p-6 text-center shadow-2xl">
+                <div class="w-11 h-11 rounded-full bg-cream border border-gold/40 text-goldDark flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="calendar-heart" class="w-5 h-5"></i>
+                </div>
+                <h4 data-i18n="cal_title" class="font-serif text-2xl font-semibold text-ink mb-1">Save The Date</h4>
+                <p data-i18n="cal_desc" class="text-xs text-muted mb-5">Saturday, 3 April 2027 • 6:00 PM - 10:30 PM<br>Kingsman Hall, Kamalinda Events &amp; Weddings</p>
+
+                <div class="space-y-2.5 mb-5">
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+of+Tarmizi+%26+Amira&dates=20270403T100000Z/20270403T143000Z&details=We+cordially+invite+you+to+the+wedding+reception+of+Ahmad+Tarmizi+bin+Bacho+%26+Fatin+Amira+bt+Yang+Sapuan.&location=Kingsman+Hall,+Kamalinda+Events+%26+Weddings,+Jalan+Kontraktor+U1/14,+Hicom-glenmarie+Industrial+Park,+40150+Shah+Alam,+Selangor" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-full bg-ink text-ivory border border-gold/40 text-xs font-medium tracking-wider hover:bg-goldDark transition-colors flex items-center justify-center gap-2 shadow-sm">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="3" fill="#FFFFFF"/>
+                            <path fill="#4285F4" d="M3 6a3 3 0 0 1 3-3h12v4H3V6z"/>
+                            <path fill="#1967D2" d="M18 3h0a3 3 0 0 1 3 3v1h-3V3z"/>
+                            <path fill="#34A853" d="M3 17h14v4H6a3 3 0 0 1-3-3v-1z"/>
+                            <path fill="#EA4335" d="M17 17h4v1a3 3 0 0 1-3 3h-1v-4z"/>
+                            <path fill="#FBBC05" d="M17 7h4v10h-4V7z"/>
+                            <text x="10.5" y="15.2" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#1A73E8">3</text>
+                        </svg>
+                        <span data-i18n="cal_google">Add to Google Calendar</span>
+                    </a>
+                    <button onclick="downloadICS()" class="w-full py-3 px-4 rounded-full bg-white text-ink border border-gold/50 text-xs font-medium tracking-wider hover:bg-cream transition-colors flex items-center justify-center gap-2 shadow-sm">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+                            <path fill="#FF3B30" d="M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v1.5H3V7z"/>
+                            <text x="12" y="7.1" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="4.4" font-weight="700" fill="#FFFFFF">APR</text>
+                            <text x="12" y="17.8" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#1C1C1E">3</text>
+                        </svg>
+                        <span data-i18n="cal_ics">Apple Calendar / Outlook (.ics)</span>
+                    </button>
+                </div>
+
+                <button onclick="closeModal('modal-calendar')" data-i18n="btn_close" class="w-full py-2.5 rounded-full bg-cream text-ink border border-gold/30 text-xs uppercase tracking-widest hover:bg-gold/20 transition-colors">Close</button>
+            </div>
+        </div>
+
+        <!-- Modal: Gift / Salam Kaut -->
+        <div id="modal-gift" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-sm p-4">
+            <div class="bg-ivory w-full max-w-[360px] rounded-3xl border border-gold/40 p-6 text-center shadow-2xl">
+                <h4 data-i18n="gift_title" class="font-serif text-2xl font-semibold text-ink mb-2">Money Gift</h4>
+                <p data-i18n="gift_desc" class="text-xs text-muted mb-4">Your presence and prayers are the greatest gifts. If you wish to send a token of love, you may scan the DuitNow QR below.</p>
+                
+                <!-- RHB DuitNow QR Card -->
+                <div class="bg-white rounded-2xl border border-gold/30 p-3 mb-4 shadow-sm">
+                    <p class="text-[11px] font-semibold uppercase tracking-widest text-goldDark mb-2">RHB Bank • DuitNow QR</p>
+                    <img src="WhatsApp Image 2026-12-31 at 15.32.56_edited.jpg" alt="DuitNow QR Ahmad Tarmizi bin Bacho" onerror="this.onerror=null;this.src='https://placehold.co/240x240/FAF8F5/2C2A27?text=DuitNow+QR';" class="w-48 h-48 mx-auto rounded-xl border border-gold/20 object-contain mb-2">
+                    <p class="text-xs font-semibold text-ink">AHMAD TARMIZI BIN BACHO</p>
+                </div>
+
+                <button onclick="closeModal('modal-gift')" data-i18n="btn_close" class="w-full py-2.5 rounded-full bg-ink text-ivory text-xs uppercase tracking-widest">Close</button>
+            </div>
+        </div>
+
+        <!-- Modal: Contact -->
+        <div id="modal-contact" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-sm p-4">
+            <div class="bg-ivory w-full max-w-[360px] rounded-3xl border border-gold/40 p-6 text-center shadow-2xl max-h-[85vh] overflow-y-auto no-scrollbar">
+                <h4 data-i18n="contact_title" class="font-serif text-2xl font-semibold text-ink mb-1">Family Contacts</h4>
+                <p data-i18n="contact_desc" class="text-xs text-muted mb-5">Tap to call or message our family representatives.</p>
+
+                <!-- Wakil Perempuan / Bride's Family -->
+                <div class="text-left mb-4">
+                    <p data-i18n="contact_bride" class="text-[10px] uppercase tracking-[0.2em] text-goldDark font-semibold mb-2">Bride's Side</p>
+                    <div class="space-y-2.5">
+                        <div class="bg-white rounded-2xl border border-gold/25 p-3 flex items-center justify-between gap-2 shadow-sm">
+                            <div>
+                                <p class="text-xs font-semibold text-ink">En. Yang Sapuan</p>
+                                <p data-i18n="role_father" class="text-[10px] text-muted">Father</p>
+                                <p class="text-[11px] text-goldDark font-medium mt-0.5">012-375 7045</p>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <a href="tel:0123757045" aria-label="Call En. Yang Sapuan" class="w-8 h-8 rounded-full bg-cream border border-gold/30 text-goldDark flex items-center justify-center hover:bg-gold/20 transition-colors">
+                                    <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                                </a>
+                                <a href="https://wa.me/60123757045" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp En. Yang Sapuan" class="w-8 h-8 rounded-full bg-[#25D366] text-white flex items-center justify-center hover:bg-[#1DA851] transition-colors shadow-sm">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43ZM12.07 21.84h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.87 9.87 0 0 1-1.51-5.29c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.94 9.89Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-gold/25 p-3 flex items-center justify-between gap-2 shadow-sm">
+                            <div>
+                                <p class="text-xs font-semibold text-ink">Pn. Rugaiyah</p>
+                                <p data-i18n="role_mother" class="text-[10px] text-muted">Mother</p>
+                                <p class="text-[11px] text-goldDark font-medium mt-0.5">010-873 7019</p>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <a href="tel:0108737019" aria-label="Call Pn. Rugaiyah" class="w-8 h-8 rounded-full bg-cream border border-gold/30 text-goldDark flex items-center justify-center hover:bg-gold/20 transition-colors">
+                                    <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                                </a>
+                                <a href="https://wa.me/60108737019" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Pn. Rugaiyah" class="w-8 h-8 rounded-full bg-[#25D366] text-white flex items-center justify-center hover:bg-[#1DA851] transition-colors shadow-sm">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43ZM12.07 21.84h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.87 9.87 0 0 1-1.51-5.29c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.94 9.89Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wakil Lelaki / Groom's Family -->
+                <div class="text-left mb-5">
+                    <p data-i18n="contact_groom" class="text-[10px] uppercase tracking-[0.2em] text-goldDark font-semibold mb-2">Groom's Side</p>
+                    <div class="space-y-2.5">
+                        <div class="bg-white rounded-2xl border border-gold/25 p-3 flex items-center justify-between gap-2 shadow-sm">
+                            <div>
+                                <p class="text-xs font-semibold text-ink">Pn. Kamariah</p>
+                                <p data-i18n="role_mother" class="text-[10px] text-muted">Mother</p>
+                                <p class="text-[11px] text-goldDark font-medium mt-0.5">011-2983 3143</p>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <a href="tel:01129833143" aria-label="Call Pn. Kamariah" class="w-8 h-8 rounded-full bg-cream border border-gold/30 text-goldDark flex items-center justify-center hover:bg-gold/20 transition-colors">
+                                    <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                                </a>
+                                <a href="https://wa.me/601129833143" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Pn. Kamariah" class="w-8 h-8 rounded-full bg-[#25D366] text-white flex items-center justify-center hover:bg-[#1DA851] transition-colors shadow-sm">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43ZM12.07 21.84h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.87 9.87 0 0 1-1.51-5.29c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.94 9.89Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-gold/25 p-3 flex items-center justify-between gap-2 shadow-sm">
+                            <div>
+                                <p class="text-xs font-semibold text-ink">En. Luqman</p>
+                                <p data-i18n="role_brother" class="text-[10px] text-muted">Brother</p>
+                                <p class="text-[11px] text-goldDark font-medium mt-0.5">011-1900 3453</p>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <a href="tel:01119003453" aria-label="Call En. Luqman" class="w-8 h-8 rounded-full bg-cream border border-gold/30 text-goldDark flex items-center justify-center hover:bg-gold/20 transition-colors">
+                                    <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                                </a>
+                                <a href="https://wa.me/601119003453" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp En. Luqman" class="w-8 h-8 rounded-full bg-[#25D366] text-white flex items-center justify-center hover:bg-[#1DA851] transition-colors shadow-sm">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43ZM12.07 21.84h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.87 9.87 0 0 1-1.51-5.29c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.94 9.89Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="closeModal('modal-contact')" data-i18n="btn_close" class="w-full py-2.5 rounded-full bg-ink text-ivory text-xs uppercase tracking-widest">Close</button>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[60] hidden bg-ink text-ivory border border-gold/50 px-4 py-2 rounded-full text-xs shadow-xl text-center max-w-[90%]"></div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Audio Elements & State
+        const audioEl = document.getElementById('bg-music');
+        const musicIcon = document.getElementById('music-icon');
+        let isPlaying = false;
+
+        // Translation Dictionary (Default: EN)
+        const i18n = {
+            en: {
+                cover_subtitle: 'The Wedding Of',
+                cover_date: '03 . 04 . 2027',
+                btn_open: 'Open Invitation',
+                hero_intro: 'Together With Their Families',
+                surah_text: '“And We created you in pairs.”',
+                event_day: 'Saturday',
+                event_date: '3 April 2027',
+                event_time: '6:00 PM - 10:30 PM',
+                countdown_title: 'Counting Down The Days',
+                cd_days: 'Days',
+                cd_hours: 'Hours',
+                cd_mins: 'Mins',
+                cd_secs: 'Secs',
+                greeting_text: 'With grateful hearts and gratitude to Almighty God, we cordially invite you to celebrate the wedding reception of our beloved children:',
+                story_title: 'Our Story',
+                story_p1: 'One from the Land Below the Wind, the other from the House of Sincerity. In every moment that unfolds within, two hearts meet their destiny.',
+                story_p2: 'Roses are red, violets are blue — the further I go, the closer I am to you.',
+                details_title: 'Event Details',
+                lbl_date: 'Date',
+                val_date: 'Saturday, 3 April 2027',
+                lbl_venue: 'Venue',
+                val_venue: 'Kingsman Hall, Kamalinda Events & Weddings',
+                val_address: 'Jalan Kontraktor U1/14, Hicom-glenmarie Industrial Park, 40150 Shah Alam, Selangor',
+                lbl_dress: 'Dress Code',
+                val_dress: 'Suitable for a Wedding Reception',
+                itinerary_title: 'Itinerary',
+                it_t1: '6:30 PM',
+                it_d1: 'Arrival of Guests',
+                it_t2: '8:00 PM',
+                it_d2: 'Arrival of Bride & Groom',
+                it_t3: '8:30 PM',
+                it_d3: 'Dinner & Photography Session',
+                it_t4: '11:00 PM',
+                it_d4: 'End of Ceremony',
+                rsvp_title: 'RSVP & Wishes',
+                rsvp_sub: 'Kindly confirm your attendance & leave a prayer for us.',
+                lbl_name: 'Full Name',
+                ph_name: 'e.g., Ahmad bin Ali',
+                lbl_attend: 'Attendance',
+                opt_yes: 'Attending',
+                opt_no: 'Unable to Attend',
+                lbl_guests: 'No. of Guests',
+                lbl_wish: 'Wishes & Prayers',
+                ph_wish: 'Write your wishes here...',
+                btn_submit: 'Send RSVP',
+                guestbook_title: 'Guestbook Wishes',
+                nav_calendar: 'Calendar',
+                nav_location: 'Location',
+                nav_gift: 'Gift',
+                nav_contact: 'Contact',
+                loc_title: 'Venue Location',
+                loc_google: 'Open in Google Maps',
+                loc_waze: 'Open in Waze',
+                cal_title: 'Save The Date',
+                cal_desc: 'Saturday, 3 April 2027 • 6:00 PM - 10:30 PM',
+                cal_google: 'Add to Google Calendar',
+                cal_ics: 'Apple Calendar / Outlook (.ics)',
+                gift_title: 'Money Gift',
+                gift_desc: 'Your presence and prayers are the greatest gifts. If you wish to send a token of love, you may scan the DuitNow QR below.',
+                contact_title: 'Family Contacts',
+                contact_desc: 'Tap to call or message our family representatives.',
+                contact_bride: "Bride's Side",
+                contact_groom: "Groom's Side",
+                role_father: 'Father',
+                role_mother: 'Mother',
+                role_brother: 'Brother',
+                btn_close: 'Close',
+                toast_rsvp: 'Thank you! Your RSVP & wishes have been recorded.',
+                toast_music_missing: 'Place "lagu-kahwin.mp3" in the same folder as index.html to play music.'
+            },
+            ms: {
+                cover_subtitle: 'Walimatulurus',
+                cover_date: '03 . 04 . 2027',
+                btn_open: 'Buka Jemputan',
+                hero_intro: 'Dengan Penuh Kesyukuran Menjemput',
+                surah_text: '“Dan Kami jadikan kamu berpasang-pasangan.”',
+                event_day: 'Sabtu',
+                event_date: '3 April 2027',
+                event_time: '6:00 Petang - 10:30 Malam',
+                countdown_title: 'Menghitung Hari Bahagia',
+                cd_days: 'Hari',
+                cd_hours: 'Jam',
+                cd_mins: 'Minit',
+                cd_secs: 'Saat',
+                greeting_text: 'Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami dengan segala hormatnya menjemput Tuan/Puan/Encik/Cik ke majlis perkahwinan anakanda kami:',
+                story_title: 'Kisah Kami',
+                story_p1: 'Seorang dari Negeri di Bawah Bayu, seorang dari Negeri Darul Ehsan. Dipertemukan oleh dunia perakaunan — seolah debit bertemu kredit melengkapkan lembaran takdir.',
+                story_p2: 'Mawar itu merah, violet itu biru — semakin jauh langkah ku, semakin dekat ku padamu.',
+                details_title: 'Maklumat Majlis',
+                lbl_date: 'Tarikh',
+                val_date: 'Sabtu, 3 April 2027',
+                lbl_venue: 'Tempat',
+                val_venue: 'Kingsman Hall, Kamalinda Events & Weddings',
+                val_address: 'Jalan Kontraktor U1/14, Hicom-glenmarie Industrial Park, 40150 Shah Alam, Selangor',
+                lbl_dress: 'Kod Pemakaian',
+                val_dress: 'Bebas (Bersesuaian dengan Pakaian Majlis)',
+                itinerary_title: 'Atur Cara Majlis',
+                it_t1: '6:30 Ptg',
+                it_d1: 'Ketibaan Tetamu',
+                it_t2: '8:00 Mlm',
+                it_d2: 'Ketibaan Pengantin',
+                it_t3: '8:30 Mlm',
+                it_d3: 'Jamuan Makan & Sesi Bergambar',
+                it_t4: '11:00 Mlm',
+                it_d4: 'Majlis Bersurai',
+                rsvp_title: 'RSVP & Ucapan',
+                rsvp_sub: 'Mohon sahkan kehadiran & titipkan doa buat kami.',
+                lbl_name: 'Nama Penuh',
+                ph_name: 'cth., Ahmad bin Ali',
+                lbl_attend: 'Kehadiran',
+                opt_yes: 'Hadir',
+                opt_no: 'Tidak Hadir',
+                lbl_guests: 'Bilangan Tetamu',
+                lbl_wish: 'Ucapan & Doa',
+                ph_wish: 'Tulis ucapan anda di sini...',
+                btn_submit: 'Hantar RSVP',
+                guestbook_title: 'Buku Ucapan',
+                nav_calendar: 'Kalendar',
+                nav_location: 'Lokasi',
+                nav_gift: 'Salam Kaut',
+                nav_contact: 'Hubungi',
+                loc_title: 'Lokasi Majlis',
+                loc_google: 'Buka di Google Maps',
+                loc_waze: 'Buka di Waze',
+                cal_title: 'Simpan Tarikh',
+                cal_desc: 'Sabtu, 3 April 2027 • 6:00 Ptg - 10:30 Mlm',
+                cal_google: 'Tambah ke Google Calendar',
+                cal_ics: 'Apple Calendar / Outlook (.ics)',
+                gift_title: 'Salam Kaut',
+                gift_desc: 'Kehadiran dan doa anda adalah hadiah terindah. Sekiranya ingin menitipkan tanda ingatan, sila imbas kod DuitNow QR di bawah.',
+                contact_title: 'Wakil Keluarga',
+                contact_desc: 'Tekan ikon untuk menghubungi atau WhatsApp wakil keluarga.',
+                contact_bride: 'Wakil Perempuan',
+                contact_groom: 'Wakil Lelaki',
+                role_father: 'Bapa',
+                role_mother: 'Ibu',
+                role_brother: 'Abang',
+                btn_close: 'Tutup',
+                toast_rsvp: 'Terima kasih! RSVP & ucapan anda telah direkodkan.',
+                toast_music_missing: 'Sila letak fail "lagu-kahwin.mp3" di dalam folder yang sama dengan index.html.'
+            }
+        };
+
+        let currentLang = 'en';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const dict = i18n[lang] || i18n.en;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) el.placeholder = dict[key];
+            });
+
+            const btnEn = document.getElementById('btn-lang-en');
+            const btnMs = document.getElementById('btn-lang-ms');
+            if (lang === 'en') {
+                btnEn.className = 'px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider transition-all duration-200 bg-gold text-ink';
+                btnMs.className = 'px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider transition-all duration-200 text-ivory/80 hover:text-gold';
+            } else {
+                btnMs.className = 'px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider transition-all duration-200 bg-gold text-ink';
+                btnEn.className = 'px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider transition-all duration-200 text-ivory/80 hover:text-gold';
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3500);
+        }
+
+        function openInvitation() {
+            const overlay = document.getElementById('cover-overlay');
+            overlay.style.opacity = '0';
+            setTimeout(() => overlay.classList.add('hidden'), 700);
+            tryPlayMusic();
+        }
+
+        function tryPlayMusic() {
+            if (!audioEl) return;
+            const playPromise = audioEl.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    isPlaying = true;
+                    musicIcon.classList.add('animate-spin-slow');
+                }).catch(() => {
+                    isPlaying = false;
+                    musicIcon.classList.remove('animate-spin-slow');
+                    showToast(i18n[currentLang].toast_music_missing);
+                });
+            }
+        }
+
+        function toggleMusic() {
+            if (!audioEl) return;
+            if (isPlaying) {
+                audioEl.pause();
+                isPlaying = false;
+                musicIcon.classList.remove('animate-spin-slow');
+            } else {
+                tryPlayMusic();
+            }
+        }
+
+        function openModal(id) {
+            const m = document.getElementById(id);
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        // Download .ics file for Apple Calendar / Outlook
+        function downloadICS() {
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Tarmizi & Amira Wedding//EN',
+                'BEGIN:VEVENT',
+                'DTSTART:20270403T100000Z',
+                'DTEND:20270403T143000Z',
+                'SUMMARY:Wedding of Tarmizi & Amira',
+                'DESCRIPTION:Wedding reception of Ahmad Tarmizi bin Bacho & Fatin Amira bt Yang Sapuan.',
+                'LOCATION:Kingsman Hall, Kamalinda Events & Weddings, Jalan Kontraktor U1/14, Hicom-glenmarie Industrial Park, 40150 Shah Alam, Selangor',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Tarmizi-Amira-Wedding.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Countdown Timer (3 April 2027, 8:00 PM MYT)
+        function updateCountdown() {
+            const target = new Date('2027-04-03T20:00:00+08:00').getTime();
+            const now = new Date().getTime();
+            const diff = Math.max(0, target - now);
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(m).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(s).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Guestbook (Client-side Demo)
+        const initialWishes = [
+            { name: 'Family & Friends', text: 'Congratulations Tarmizi & Amira! May your marriage be blessed with love and happiness.' }
+        ];
+
+        function renderWishes() {
+            const list = document.getElementById('guestbook-list');
+            list.innerHTML = initialWishes.map(w => `
+                <div class="bg-ivory rounded-xl p-3 border border-gold/20 text-left">
+                    <p class="text-xs font-semibold text-ink">${w.name}</p>
+                    <p class="text-xs text-muted mt-0.5">${w.text}</p>
+                </div>
+            `).join('');
+        }
+
+        // URL Web App Google Apps Script anda
+        const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzf_GDGpttUo3fuA3pP01OwoJ12pxaru046VTF8K4JDL1CoZCyT9dmVpny_NQC2j1Tg/exec';
+
+        function submitRSVP(e) {
+            e.preventDefault();
+            const name = document.getElementById('rsvp-name').value.trim();
+            const attend = document.getElementById('rsvp-attend').value;
+            const guests = document.getElementById('rsvp-guests').value;
+            const wish = document.getElementById('rsvp-wish').value.trim();
+
+            if (name && wish) {
+                initialWishes.unshift({ name, text: wish });
+                renderWishes();
+            }
+
+            // Hantar data ke Google Sheets menggunakan FormData
+            if (GOOGLE_SHEET_URL) {
+                const payload = new FormData();
+                payload.append('name', name);
+                payload.append('attendance', attend);
+                payload.append('guests', guests);
+                payload.append('wish', wish);
+
+                fetch(GOOGLE_SHEET_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: payload
+                }).catch(err => console.error('RSVP sync error:', err));
+            }
+
+            e.target.reset();
+            showToast(i18n[currentLang].toast_rsvp);
+        }
+
+        // Initialize Guestbook & Default Language on Load (English First)
+        renderWishes();
+        setLanguage('en');
+    </script>
+</body>
+</html>
